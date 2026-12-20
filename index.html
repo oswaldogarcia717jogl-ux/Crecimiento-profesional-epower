@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#141414" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Crecimiento EPower" />
+  <title>Crecimiento Profesional EPower</title>
+  <style>
+    :root {
+      --bg: #141414;
+      --surface: #1e1d1b;
+      --border: #33312e;
+      --text: #F5F3EE;
+      --muted: #b5b0a6;
+      --copper: #C88A3B;
+      --copper-soft: rgba(200, 138, 59, 0.16);
+      --ok: #3fa36d;
+      --warn: #d48c2c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px 14px 88px;
+      line-height: 1.45;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      background: var(--copper-soft);
+      color: var(--copper);
+      border: 1px solid var(--copper);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .card.highlight {
+      border-color: var(--copper);
+    }
+
+    .card h2 {
+      font-size: 0.96rem;
+      color: var(--copper);
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .card p, .card li {
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .kpi {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .kpi .val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--copper);
+    }
+
+    .kpi .lbl {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.86rem;
+    }
+
+    .task-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .task-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--copper);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .task-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .progress-wrap {
+      background: #2b2926;
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--copper);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    label.field {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      background: #141414;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+    }
+
+    button.btn {
+      width: 100%;
+      margin-top: 14px;
+      background: var(--copper);
+      color: #141414;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .result-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--copper-soft);
+      border: 1px solid var(--copper);
+      font-size: 0.86rem;
+      display: none;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--copper-soft);
+      color: var(--copper);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    nav.footer-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #191816;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px 10px;
+      z-index: 100;
+    }
+
+    nav.footer-nav button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.68rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 2px;
+      cursor: pointer;
+    }
+
+    nav.footer-nav button .ico {
+      font-size: 1.15rem;
+    }
+
+    nav.footer-nav button.active {
+      color: var(--copper);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Crecimiento Profesional EPower</h1>
+      <p>Ing. Jose Oswaldo · Sistemas Eléctricos y Control</p>
+    </div>
+    <div class="badge">v1.0</div>
+  </header>
+
+  <main>
+    <!-- HOY -->
+    <section id="tab-hoy" class="tab-panel active">
+      <div class="card highlight">
+        <h2>Enfoque de hoy</h2>
+        <p id="daily-focus-text">Cargando reto técnico del día...</p>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="val" id="kpi-done">0/3</div>
+            <div class="lbl">Checklist hoy</div>
+          </div>
+          <div class="kpi">
+            <div class="val" id="kpi-streak">100%</div>
+            <div class="lbl">Estándar EPower</div>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar" id="daily-progress"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Checklist rápido en campo</h3>
+        <div id="checklist-container"></div>
+      </div>
+
+      <div class="card">
+        <h3>Lema operativo</h3>
+        <p class="muted">"Optimizamos tus recursos, maximizamos los resultados."</p>
+      </div>
+    </section>
+
+    <!-- NIVELES -->
+    <section id="tab-niveles" class="tab-panel">
+      <div class="card highlight">
+        <span class="pill">Nivel 1 · Base sólida</span>
+        <h3>Residencial y Comercial Ligero</h3>
+        <p class="muted">Acometidas 127/220 V, balanceo de fases, centros de carga Square D, tierra física y cálculo de calibre THHN/THWN-2.</p>
+      </div>
+      <div class="card">
+        <span class="pill">Nivel 2 · En curso</span>
+        <h3>HVACR, Inverter y Control</h3>
+        <p class="muted">Diagnóstico de tarjetas inverter, relevadores, contactores, tableros de fuerza y control con protección termomagnética.</p>
+      </div>
+      <div class="card">
+        <span class="pill">Nivel 3 · Especialización</span>
+        <h3>Fotovoltaico y PLC</h3>
+        <p class="muted">Dimensionamiento DC/AC de inversores, protecciones contra sobretensión y automatización industrial básica.</p>
+      </div>
+    </section>
+
+    <!-- SIMULADOR -->
+    <section id="tab-simulador" class="tab-panel">
+      <div class="card highlight">
+        <h2>Calculadora rápida de corriente y calibre</h2>
+        <p class="muted">Estimación orientativa para conductor de cobre THWN-2 (75 °C). Siempre verifica condiciones de agrupamiento y temperatura.</p>
+
+        <label class="field" for="sim-watts">Potencia de la carga (Watts)</label>
+        <input type="number" id="sim-watts" placeholder="Ej. 2200" value="2200" />
+
+        <label class="field" for="sim-volts">Voltaje del sistema</label>
+        <select id="sim-volts">
+          <option value="127">127 V (Monofásico)</option>
+          <option value="220" selected>220 V (Bifásico)</option>
+        </select>
+
+        <label class="field" for="sim-fp">Factor de potencia (FP)</label>
+        <select id="sim-fp">
+          <option value="1">1.0 (Resistiva: calentador, parrilla)</option>
+          <option value="0.9" selected>0.9 (Minisplit inverter / LED)</option>
+          <option value="0.8">0.8 (Motores / bombas)</option>
+        </select>
+
+        <button class="btn" id="btn-calc">Calcular corriente y sugerencia</button>
+        <div class="result-box" id="sim-result"></div>
+      </div>
+    </section>
+
+    <!-- ERRORES -->
+    <section id="tab-errores" class="tab-panel">
+      <div class="card highlight">
+        <h2>Errores críticos a evitar en obra</h2>
+        <div class="task-item"><span>• <strong>Calibre insuficiente:</strong> Usar cable #14 AWG en circuitos de contactos o minisplit.</span></div>
+        <div class="task-item"><span>• <strong>Sin tierra física real:</strong> Conectar la terminal verde al neutro en lugar de un sistema de puesta a tierra.</span></div>
+        <div class="task-item"><span>• <strong>Falsos contactos:</strong> No dar apriete firme en bornes de interruptores o barras del centro de carga.</span></div>
+        <div class="task-item"><span>• <strong>Mezclar alumbrado y fuerza:</strong> Dejar equipos de alto consumo en el mismo circuito de iluminación.</span></div>
+      </div>
+    </section>
+
+    <!-- NORMAS -->
+    <section id="tab-normas" class="tab-panel">
+      <div class="card highlight">
+        <h2>Referencia rápida NOM-001-SEDE-2012</h2>
+        <p class="muted">Valores típicos para cobre en canalización (columna 75 °C, uso orientativo).</p>
+      </div>
+      <div class="card">
+        <h3>Ampacidad de conductores de cobre</h3>
+        <div class="task-item"><span><strong>14 AWG</strong> — hasta 15 A (protección máx. 15 A)</span></div>
+        <div class="task-item"><span><strong>12 AWG</strong> — hasta 20 A (protección máx. 20 A)</span></div>
+        <div class="task-item"><span><strong>10 AWG</strong> — hasta 30 A (protección máx. 30 A)</span></div>
+        <div class="task-item"><span><strong>8 AWG</strong> — hasta 50 A (protección máx. 40–50 A)</span></div>
+        <div class="task-item"><span><strong>6 AWG</strong> — hasta 65 A (protección máx. 60 A)</span></div>
+      </div>
+      <div class="card">
+        <h3>Código de colores estándar</h3>
+        <div class="task-item"><span>• <strong>Fase:</strong> Negro, rojo o azul</span></div>
+        <div class="task-item"><span>• <strong>Neutro:</strong> Blanco o gris</span></div>
+        <div class="task-item"><span>• <strong>Tierra física:</strong> Verde o desnudo</span></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="footer-nav" aria-label="Navegación principal">
+    <button class="active" data-tab="hoy">
+      <span class="ico">⚡</span>
+      <span>Hoy</span>
+    </button>
+    <button data-tab="niveles">
+      <span class="ico">🧭</span>
+      <span>Niveles</span>
+    </button>
+    <button data-tab="simulador">
+      <span class="ico">⚙️</span>
+      <span>Simulador</span>
+    </button>
+    <button data-tab="errores">
+      <span class="ico">🎯</span>
+      <span>Errores</span>
+    </button>
+    <button data-tab="normas">
+      <span class="ico">📘</span>
+      <span>Normas</span>
+    </button>
+  </nav>
+
+  <script>
+    (function () {
+      var focuses = [
+        "Revisa el torque y estado térmico en un centro de carga o tablero antes de cerrar la entrega.",
+        "Valida que la caída de tensión en circuitos alimentadores se mantenga dentro del límite de diseño (≤ 3%).",
+        "Documenta una foto de antes y después de una canalización o acabado limpio para tus redes.",
+        "Repasa un diagrama de control o conexión inverter durante 10 minutos."
+      ];
+
+      var dayIndex = new Date().getDay() % focuses.length;
+      document.getElementById("daily-focus-text").textContent = focuses[dayIndex];
+
+      var tasks = [
+        "Revisar balanceo de fases y corrientes en carga",
+        "Verificar apriete de terminales y etiquetas del tablero",
+        "Guardar evidencia fotográfica clara del trabajo terminado"
+      ];
+
+      var storageKey = "epower_app1_checks";
+      var saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+      } catch (e) {
+        saved = {};
+      }
+
+      var container = document.getElementById("checklist-container");
+
+      function updateProgress() {
+        var doneCount = 0;
+        tasks.forEach(function (_, idx) {
+          if (saved[idx]) doneCount++;
+        });
+        document.getElementById("kpi-done").textContent = doneCount + "/" + tasks.length;
+        var pct = Math.round((doneCount / tasks.length) * 100);
+        document.getElementById("daily-progress").style.width = pct + "%";
+      }
+
+      tasks.forEach(function (label, idx) {
+        var row = document.createElement("label");
+        row.className = "task-item" + (saved[idx] ? " done" : "");
+
+        var cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = !!saved[idx];
+        cb.addEventListener("change", function () {
+          saved[idx] = cb.checked;
+          row.className = "task-item" + (cb.checked ? " done" : "");
+          try {
+            localStorage.setItem(storageKey, JSON.stringify(saved));
+          } catch (e) {}
+          updateProgress();
+        });
+
+        var span = document.createElement("span");
+        span.textContent = label;
+
+        row.appendChild(cb);
+        row.appendChild(span);
+        container.appendChild(row);
+      });
+
+      updateProgress();
+
+      var navButtons = document.querySelectorAll("nav.footer-nav button");
+      var panels = document.querySelectorAll(".tab-panel");
+
+      navButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.getAttribute("data-tab");
+          navButtons.forEach(function (b) { b.classList.remove("active"); });
+          panels.forEach(function (p) { p.classList.remove("active"); });
+          btn.classList.add("active");
+          var panel = document.getElementById("tab-" + target);
+          if (panel) panel.classList.add("active");
+          window.scrollTo(0, 0);
+        });
+      });
+
+      document.getElementById("btn-calc").addEventListener("click", function () {
+        var w = parseFloat(document.getElementById("sim-watts").value) || 0;
+        var v = parseFloat(document.getElementById("sim-volts").value) || 220;
+        var fp = parseFloat(document.getElementById("sim-fp").value) || 0.9;
+        var out = document.getElementById("sim-result");
+
+        if (w <= 0) {
+          out.style.display = "block";
+          out.innerHTML = "Ingresa una potencia válida mayor a 0 W.";
+          return;
+        }
+
+        var amps = w / (v * fp);
+        var ampsDesign = amps * 1.25;
+        var calibre = "14 AWG";
+        var breaker = "15 A";
+
+        if (ampsDesign > 50) { calibre = "6 AWG"; breaker = "60 A"; }
+        else if (ampsDesign > 30) { calibre = "8 AWG"; breaker = "40 A"; }
+        else if (ampsDesign > 20) { calibre = "10 AWG"; breaker = "30 A"; }
+        else if (ampsDesign > 15) { calibre = "12 AWG"; breaker = "20 A"; }
+
+        out.style.display = "block";
+        out.innerHTML =
+          "<strong>Corriente nominal:</strong> " + amps.toFixed(1) + " A<br>" +
+          "<strong>Cálculo al 125% (carga continua):</strong> " + ampsDesign.toFixed(1) + " A<br>" +
+          "<strong>Sugerencia orientativa:</strong> Cobre THWN-2 <strong>" + calibre + "</strong> con pastilla de <strong>" + breaker + "</strong>.";
+      });
+    })();
+  </script>
+</body>
+</html>
